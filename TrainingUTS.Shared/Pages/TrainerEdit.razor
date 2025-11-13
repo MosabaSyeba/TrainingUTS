@@ -1,0 +1,131 @@
+@page "/trainers/edit/{Id:int}"
+@using TrainingUTS.Shared.DTOs
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.Extensions.Logging;
+@inject HttpClient Http
+@inject NavigationManager Nav
+@inject ILogger<TrainerEdit> Logger
+
+<PageTitle>Edit Trainer</PageTitle>
+
+<div class="container mx-auto py-10 px-4">
+    <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-lg p-8">
+        <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">Edit Trainer</h1>
+
+        @if (isLoading)
+        {
+            <p class="text-gray-500 text-center">Loading trainer data...</p>
+        }
+        else if (trainer == null)
+        {
+            <p class="text-red-600 text-center font-semibold">Failed to load trainer data.</p>
+        }
+        else
+        {
+            <EditForm Model="@trainer" OnValidSubmit="SaveTrainer">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+
+                <!-- Trainer Name -->
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Trainer Name</label>
+                    </div>
+                    <div class="col-md-9">
+                        <InputText class="form-control" @bind-Value="trainer.Name" />
+                        <ValidationMessage For="@(() => trainer.Name)" />
+                    </div>
+                </div>
+
+                <!-- Skill -->
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Skill</label>
+                    </div>
+                    <div class="col-md-9">
+                        <InputText class="form-control" @bind-Value="trainer.Skill" />
+                        <ValidationMessage For="@(() => trainer.Skill)" />
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <label class="form-label">Email</label>
+                    </div>
+                    <div class="col-md-9">
+                        <InputText class="form-control" @bind-Value="trainer.Email" />
+                        <ValidationMessage For="@(() => trainer.Email)" />
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="button" class="btn btn-secondary" @onclick="Cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Trainer</button>
+                </div>
+
+                <!-- Message Feedback -->
+                @if (!string.IsNullOrEmpty(message))
+                {
+                    <div class="mt-4 p-3 rounded border-l-4
+                                @(isSuccess ? "border-green-500 bg-green-50 text-green-700" : "border-red-500 bg-red-50 text-red-700")">
+                        @message
+                    </div>
+                }
+            </EditForm>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public int Id { get; set; }
+    private TrainerCreateUpdateDto? trainer;
+    private bool isLoading = true;
+    private string message = string.Empty;
+    private bool isSuccess = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            trainer = await Http.GetFromJsonAsync<TrainerCreateUpdateDto>($"api/Trainer/{Id}");
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Failed to load trainer data.");
+            message = "Failed to load trainer data.";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task SaveTrainer()
+    {
+        try
+        {
+            var response = await Http.PutAsJsonAsync($"api/Trainer/{Id}", trainer);
+            if (response.IsSuccessStatusCode)
+            {
+                message = $"Trainer '{trainer?.Name}' successfully updated!";
+                isSuccess = true;
+                await Task.Delay(2000);
+                Nav.NavigateTo("/trainers");
+            }
+            else
+            {
+                message = "Failed to update trainer. API returned an error.";
+                isSuccess = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            message = $"Error: {ex.Message}";
+            isSuccess = false;
+        }
+    }
+
+    private void Cancel() => Nav.NavigateTo("/trainers");
+}

@@ -1,0 +1,4 @@
+wwwroot\app.css
+wwwroot\index.html
+C:\PemrogramanMobile_640\TrainingUTS\TrainingUTS\wwwroot\index.html
+C:\PemrogramanMobile_640\TrainingUTS\TrainingUTS\wwwroot\app.css

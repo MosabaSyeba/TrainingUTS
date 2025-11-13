@@ -1,0 +1,45 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\PemrogramanMobile_640\\TrainingUTS\\TrainingUTS.Shared\\obj\\Debug\\net9.0\\scopedcss\\projectbundle\\TrainingUTS.Shared.bundle.scp.css",
+      "PackagePath": "staticwebassets\\TrainingUTS.Shared.lqq782eebu.bundle.scp.css"
+    },
+    {
+      "Id": "C:\\PemrogramanMobile_640\\TrainingUTS\\TrainingUTS.Shared\\wwwroot\\app.css",
+      "PackagePath": "staticwebassets\\app.css"
+    },
+    {
+      "Id": "C:\\PemrogramanMobile_640\\TrainingUTS\\TrainingUTS.Shared\\wwwroot\\bootstrap\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\PemrogramanMobile_640\\TrainingUTS\\TrainingUTS.Shared\\wwwroot\\bootstrap\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\bootstrap\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\PemrogramanMobile_640\\TrainingUTS\\TrainingUTS.Shared\\wwwroot\\favicon.png",
+      "PackagePath": "staticwebassets\\favicon.png"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.TrainingUTS.Shared.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.TrainingUTS.Shared.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.build.TrainingUTS.Shared.props",
+      "PackagePath": "build\\TrainingUTS.Shared.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.buildMultiTargeting.TrainingUTS.Shared.props",
+      "PackagePath": "buildMultiTargeting\\TrainingUTS.Shared.props"
+    },
+    {
+      "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.buildTransitive.TrainingUTS.Shared.props",
+      "PackagePath": "buildTransitive\\TrainingUTS.Shared.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

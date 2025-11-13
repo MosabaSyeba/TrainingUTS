@@ -1,0 +1,17 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "..\\TrainingUTS.Backend\\TrainingUTS.Backend.csproj",
+        "Action": "StartWithoutDebugging",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "TrainingUTS\\TrainingUTS.csproj",
+        "Action": "StartWithoutDebugging",
+        "DebugTarget": "Windows Machine"
+      }
+    ]
+  }
+]

@@ -1,0 +1,132 @@
+﻿@page "/trainers/create"
+@using TrainingUTS.Shared.DTOs
+@using Microsoft.AspNetCore.Components.Forms
+@inject HttpClient Http
+@inject NavigationManager Nav
+
+<!-- Sticky Navbar -->
+<div class="fixed top-0 left-0 right-0 z-10 bg-white shadow-md border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+        <!-- Back Button -->
+        <button @onclick="Cancel"
+                class="flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-xl shadow-sm hover:bg-gray-100 transition duration-150 active:ring-2 active:ring-gray-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1">
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+            </svg>
+            Back to Trainers
+        </button>
+
+        <h1 class="text-xl font-bold text-gray-900 tracking-tight">Trainer Management</h1>
+        <div class="w-[170px]"></div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="min-h-screen py-24 bg-gray-50 flex-grow font-inter">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex items-center justify-between mb-10 mt-4">
+            <h2 class="text-4xl font-extrabold text-gray-900 tracking-tight">Add New Trainer</h2>
+        </div>
+
+        <!-- Card Container -->
+        <div class="p-6 sm:p-10 bg-white shadow-2xl rounded-2xl border border-gray-100">
+
+            <EditForm Model="@trainer" OnValidSubmit="SaveTrainer" class="space-y-8">
+                <DataAnnotationsValidator />
+
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+                    <!-- Trainer Name (full width) -->
+                    <div class="md:col-span-2">
+                        <label for="name" class="block text-sm font-semibold text-gray-700 mb-1">Trainer Name</label>
+                        <InputText id="name" @bind-Value="trainer.Name"
+                                   class="mt-1 block w-full px-4 py-2.5 border border-gray-300 rounded-xl shadow-sm
+                                          focus:ring-green-600 focus:border-green-600 transition duration-150" />
+                        <ValidationMessage For="@(() => trainer.Name)" class="text-xs text-red-600 mt-1" />
+                    </div>
+
+                    <!-- Skill -->
+                    <div>
+                        <label for="skill" class="block text-sm font-semibold text-gray-700 mb-1">Skill</label>
+                        <InputText id="skill" @bind-Value="trainer.Skill"
+                                   class="mt-1 block w-full px-4 py-2.5 border border-gray-300 rounded-xl shadow-sm
+                                          focus:ring-green-600 focus:border-green-600 transition duration-150" />
+                        <ValidationMessage For="@(() => trainer.Skill)" class="text-xs text-red-600 mt-1" />
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+                        <InputText id="email" @bind-Value="trainer.Email"
+                                   class="mt-1 block w-full px-4 py-2.5 border border-gray-300 rounded-xl shadow-sm
+                                          focus:ring-green-600 focus:border-green-600 transition duration-150" />
+                        <ValidationMessage For="@(() => trainer.Email)" class="text-xs text-red-600 mt-1" />
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="pt-8 flex justify-end items-center space-x-4 border-t pt-6 mt-6">
+                    <button type="button" @onclick="Cancel"
+                            class="px-5 py-2.5 text-sm font-semibold rounded-xl text-gray-700 border border-gray-300
+                                   hover:bg-gray-100 transition duration-150 focus:outline-none focus:ring-2
+                                   focus:ring-offset-2 focus:ring-gray-500">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            class="px-8 py-2.5 text-white text-sm font-bold rounded-xl shadow-md transition duration-300
+                                   ease-in-out transform hover:scale-[1.02] bg-green-600 hover:bg-green-700
+                                   focus:ring-4 focus:ring-green-300 focus:ring-offset-2">
+                        Add Trainer
+                    </button>
+                </div>
+            </EditForm>
+
+            <!-- Message Feedback -->
+            @if (!string.IsNullOrEmpty(message))
+            {
+                <div class="mt-8 p-4 rounded-xl border-l-4 font-medium
+                                @(isSuccess ? "bg-green-50 border-green-500 text-green-700" : "bg-red-50 border-red-500 text-red-700")">
+                    @message
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private TrainerCreateUpdateDto trainer = new();
+    private string message = string.Empty;
+    private bool isSuccess = false;
+
+    private async Task SaveTrainer()
+    {
+        try
+        {
+            var response = await Http.PostAsJsonAsync("api/Trainer", trainer);
+
+            if (response.IsSuccessStatusCode)
+            {
+                message = $"Trainer '{trainer.Name}' successfully added!";
+                isSuccess = true;
+                await Task.Delay(2000);
+                Nav.NavigateTo("/trainers");
+            }
+            else
+            {
+                message = "Failed to add trainer. API returned an error.";
+                isSuccess = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            message = $"Error: {ex.Message}";
+            isSuccess = false;
+        }
+    }
+
+    private void Cancel() => Nav.NavigateTo("/trainers");
+}

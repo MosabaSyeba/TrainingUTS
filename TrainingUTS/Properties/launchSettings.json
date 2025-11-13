@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "TrainingUTS (Package)": {
+      "commandName": "MsixPackage",
+      "launchBrowser": false
+    },
+    "Windows Machine": {
+      "commandName": "Project",
+      "nativeDebugging": false
+    }
+  }
+}

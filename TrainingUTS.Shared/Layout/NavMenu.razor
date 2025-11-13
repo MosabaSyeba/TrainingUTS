@@ -1,0 +1,152 @@
+﻿@inject NavigationManager NavigationManager
+
+@if (ShouldShowNav)
+{
+    <div class="top-row ps-3 navbar navbar-dark" style="background-color: #008080;">
+        <div class="container-fluid">
+            <a class="navbar-brand text-white" href="">TrainingUTS</a>
+            <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </div>
+
+    <div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu" style="background-color: #008080;">
+        <nav class="flex-column">
+            <div class="nav-item px-3 custom-nav-item">
+                <NavLink class="nav-link text-white" href="" Match="NavLinkMatch.All">
+                    <span class="oi oi-home" aria-hidden="true"></span> Home
+                </NavLink>
+            </div>
+
+            <div class="nav-item px-3 custom-nav-item">
+                <NavLink class="nav-link text-white" href="courses">
+                    <span class="oi oi-book" aria-hidden="true"></span> Courses
+                </NavLink>
+            </div>
+
+            <div class="nav-item px-3 custom-nav-item">
+                <NavLink class="nav-link text-white" href="trainers">
+                    <span class="oi oi-person" aria-hidden="true"></span> Trainers
+                </NavLink>
+            </div>
+
+            <div class="nav-item px-3 custom-nav-item">
+                <NavLink class="nav-link text-white" href="counter">
+                    <span class="oi oi-plus" aria-hidden="true"></span> Counter
+                </NavLink>
+            </div>
+
+            <div class="nav-item px-3 custom-nav-item">
+                <NavLink class="nav-link text-white" href="weather">
+                    <span class="oi oi-list-rich" aria-hidden="true"></span> Weather
+                </NavLink>
+            </div>
+        </nav>
+    </div>
+}
+
+<style>
+    /* Mengganti warna background NavMenu default */
+    .nav-scrollable {
+        /* Latar belakang utama: Toska gelap */
+        background-color: #008080 !important;
+    }
+
+    /* ================================================= */
+    /* ATURAN DEFAULT (Teks dan Ikon PUTIH) */
+    /* ================================================= */
+
+    /* Mengatasi konflik warna ikon Bootstrap default, memastikan defaultnya putih */
+    .nav-link.text-white .oi {
+        color: #FFFFFF !important; /* Pastikan ikon default adalah Putih */
+    }
+
+    /* ================================================= */
+    /* ATURAN ACTIVE/HOVER (Pink dan Hitam) */
+    /* ================================================= */
+
+    /* Warna saat di-HOVER: Pink, Teks dan Ikon Hitam */
+    .nav-link.text-white:hover {
+        background-color: #FFC0CB !important; /* Warna hover: Pink */
+        color: #000000 !important; /* Teks jadi hitam saat di-hover */
+        border-radius: 4px;
+    }
+
+        .nav-link.text-white:hover .oi {
+            color: #000000 !important; /* Pastikan ikon juga hitam saat di-hover */
+        }
+
+    /* Warna saat ACTIVE: Pink, Teks dan Ikon Hitam */
+    .nav-link.active {
+        background-color: #FFC0CB !important; /* Warna active: Pink */
+        color: #000000 !important; /* Teks jadi hitam saat active */
+        border-radius: 4px;
+    }
+
+        .nav-link.active .oi {
+            color: #000000 !important; /* Pastikan ikon juga hitam saat active */
+        }
+</style>
+
+@code {
+    private bool collapseNavMenu = true;
+
+    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+
+    protected override void OnInitialized()
+    {
+        // Langganan (subscribe) event OnLocationChanged untuk memeriksa URL
+        NavigationManager.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        // Paksa komponen untuk me-render ulang setiap kali URL berubah
+        StateHasChanged();
+    }
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+
+    /// <summary>
+    /// Menentukan apakah NavMenu harus ditampilkan berdasarkan URL saat ini.
+    /// Tidak ditampilkan jika:
+    /// 1. Berakhir dengan '/create' (misalnya /trainers/create atau /courses/create)
+    /// 2. Merupakan halaman detail (terdiri dari 2 segmen: /trainers/{id} atau /courses/{id})
+    /// </summary>
+    private bool ShouldShowNav
+    {
+        get
+        {
+            // Ambil path relatif dari URL saat ini dan ubah ke huruf kecil untuk perbandingan
+            var relativePath = NavigationManager.ToBaseRelativePath(NavigationManager.Uri).ToLowerInvariant();
+
+            // Pengecualian 1: Halaman Create
+            if (relativePath.EndsWith("/create") || relativePath.EndsWith("/edit")) // Tambahkan /edit jika Anda punya Edit
+            {
+                return false;
+            }
+
+            // Pengecualian 2: Halaman Detail
+            // Kita membagi path dan menghitung segmen (e.g., "trainers/123" -> 2 segmen)
+            var pathParts = relativePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+
+            if (pathParts.Length == 2)
+            {
+                var category = pathParts[0];
+
+                // Jika segmen pertama adalah 'trainers' atau 'courses', ini adalah halaman detail.
+                if (category == "trainers" || category == "courses")
+                {
+                    return false;
+                }
+            }
+
+            // Default: Tampilkan navigasi
+            return true;
+        }
+    }
+}

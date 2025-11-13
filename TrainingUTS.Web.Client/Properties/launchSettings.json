@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "TrainingUTS.Web.Client": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:31352;http://localhost:31353"
+    }
+  }
+}

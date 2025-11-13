@@ -1,0 +1,3 @@
+C:\PemrogramanMobile_640\TrainingUTS.Backend\obj\Debug\net9.0\staticwebassets.build.json
+C:\PemrogramanMobile_640\TrainingUTS\TrainingUTS.Shared\obj\Debug\net9.0\staticwebassets.build.json
+C:\PemrogramanMobile_640\TrainingUTS\TrainingUTS.Web.Client\obj\Debug\net9.0\staticwebassets.build.json
